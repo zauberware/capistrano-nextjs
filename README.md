@@ -37,6 +37,8 @@ set :nextjs_env, fetch(:stage)
 
 ## Available Tasks
 
+### Deployment
+
 - `cap nextjs:start` - Start Next.js application
 - `cap nextjs:stop` - Stop Next.js application
 - `cap nextjs:restart` - Restart Next.js application
@@ -45,6 +47,29 @@ set :nextjs_env, fetch(:stage)
 - `cap nextjs:uninstall` - Uninstall systemd service
 - `cap nextjs:build` - Build Next.js application
 - `cap nextjs:check` - Check Next.js application (lint)
+
+### Logs
+
+- `cap logs:info` - Stream the Next.js application log (green output)
+- `cap logs:error` - Stream the Next.js error log (red output)
+- `cap logs:all` - Stream both logs simultaneously, color-coded by source
+
+Press `Ctrl+C` to stop streaming.
+
+The log tasks use a custom SSHKit formatter to colorize output directly in your terminal:
+
+| Task         | File                          | Color       |
+| ------------ | ----------------------------- | ----------- |
+| `logs:info`  | `shared/log/nextjs.log`       | Green       |
+| `logs:error` | `shared/log/nextjs-error.log` | Red         |
+| `logs:all`   | both                          | Green / Red |
+
+#### Configuration
+
+```ruby
+set :logs_tail_lines, 100  # number of lines to show on connect (default: 100)
+set :rake_roles, :app      # roles to stream logs from
+```
 
 ## Configuration
 
@@ -62,4 +87,4 @@ The gem automatically integrates with your deployment process:
 
 ## License
 
-The gem is available as open source under the terms of the [LGPL-3.0 License](https://opensource.org/licenses/LGPL-3.0).
+The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
