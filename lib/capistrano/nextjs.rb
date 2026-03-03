@@ -100,9 +100,10 @@ module Capistrano
 end
 
 require_relative 'nextjs/systemd'
-
+require_relative 'nextjs/logs'
 # Create top-level aliases for easier plugin installation
 module Capistrano
   NextjsPlugin = Nextjs::Plugin
   NextjsSystemd = Nextjs::Systemd
+  NextjsLogs = Nextjs::Logs
 end

@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
                      'enabling automated deployment and service management for Next.js applications using pnpm'
   spec.summary = 'Next.js integration for Capistrano'
   spec.homepage = 'https://github.com/zauberware/capistrano-nextjs'
-  spec.license = 'LGPL-3.0'
+  spec.license = 'MIT'
 
   spec.required_ruby_version = '>= 3.2.7'
 
