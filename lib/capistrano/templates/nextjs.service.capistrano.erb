@@ -8,6 +8,12 @@ After=syslog.target network.target
 Type=simple
 <%="User=#{nextjs_user}" if fetch(:nextjs_systemctl_user) == :system %>
 WorkingDirectory=<%= current_path %>
+<% Array(fetch(:nextjs_service_unit_env_files)).each do |file| %>
+EnvironmentFile=<%= file %>
+<% end %>
+<% Array(fetch(:nextjs_service_unit_env_vars)).each do |var| %>
+Environment=<%= var %>
+<% end %>
 ExecStart=/bin/bash -l -c 'pnpm start'
 ExecReload=/bin/kill -TSTP $MAINPID
 ExecStop=/bin/kill -SIGTERM $MAINPID
